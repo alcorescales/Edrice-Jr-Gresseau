@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFM Masterclass — Edrice Jr Gresseau | 0 to $50K+/Month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #8B5CF6;
+    --violet-bright: #A78BFA;
+    --violet-light: #C4B5FD;
+    --violet-dim: #6D28D9;
+    --violet-deep: #4C1D95;
+    --violet-glow: rgba(139,92,246,0.35);
+    --bg: #080810;
+    --bg2: #0D0D1A;
+    --bg3: #111122;
+    --surface: #13132A;
+    --surface2: #1A1A35;
+    --border: rgba(139,92,246,0.18);
+    --border-bright: rgba(139,92,246,0.45);
+    --text: #F0EEFF;
+    --text-dim: #9B91C4;
+    --text-muted: #5A5280;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    position: sticky; top: 0; z-index: 998;
+    background: rgba(8,8,16,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--violet); flex-shrink: 0;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100% { box-shadow: 0 0 0 0 var(--violet-glow); opacity:1; }
+    50% { box-shadow: 0 0 0 8px rgba(139,92,246,0); opacity:0.7; }
+  }
+  .bar-label { color: var(--violet-bright); font-weight: 700; }
+  .bar-date { color: var(--text-dim); }
+  .bar-urgency { color: var(--violet-light); }
+  .bar-sep { color: var(--text-muted); }
+
+  /* HERO */
+  .hero {
+    position: relative; padding: 90px 24px 70px;
+    text-align: center; overflow: hidden; background: var(--bg);
+  }
+  .hero-orb {
+    position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(109,40,217,0.22) 0%, rgba(139,92,246,0.06) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-orb2 {
+    position: absolute; bottom: -200px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 880px; margin: 0 auto; position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border-bright);
+    color: var(--violet-bright);
+    padding: 8px 22px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 30px;
+    background: rgba(139,92,246,0.07);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .eyebrow::before { content: '◆'; font-size: 7px; color: var(--violet); }
+  .eyebrow::after { content: '◆'; font-size: 7px; color: var(--violet); }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 110px);
+    line-height: 0.95; color: var(--white);
+    letter-spacing: 0.02em; margin-bottom: 28px;
+  }
+  .hero h1 .accent { color: var(--violet-bright); }
+  .hero h1 .stroke-text { -webkit-text-stroke: 2px var(--violet); color: transparent; }
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px); color: var(--text-dim);
+    max-width: 600px; margin: 0 auto 44px;
+    line-height: 1.7; font-weight: 400;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  /* VSL */
+  .vsl-outer { max-width: 700px; margin: 0 auto 44px; position: relative; }
+  .vsl-outer::before {
+    content: ''; position: absolute; inset: -2px;
+    background: linear-gradient(135deg, var(--violet-dim), var(--violet-bright), var(--violet-dim));
+    z-index: 0; border-radius: 4px;
+  }
+  .vsl-wrap {
+    position: relative; z-index: 1; overflow: hidden; border-radius: 3px;
+    box-shadow: 0 0 60px rgba(109,40,217,0.4), 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .vsl-wrap iframe { display: block; width: 100%; aspect-ratio: 16/9; border: none; }
+
+  /* EVENT META */
+  .event-meta {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .event-meta .highlight { color: var(--violet-bright); }
+  .event-meta .sep { color: var(--text-muted); opacity: 0.4; }
+
+  /* COUNTDOWN */
+  .countdown { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; }
+  .cd-unit {
+    text-align: center; min-width: 76px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 3px solid var(--violet);
+    padding: 14px 10px 12px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  }
+  .cd-unit .num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 48px;
+    color: var(--white); line-height: 1; display: block;
+    text-shadow: 0 0 20px var(--violet-glow);
+  }
+  .cd-unit .lbl {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-top: 4px; display: block;
+  }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--violet-deep) 0%, var(--violet) 50%, var(--violet-bright) 100%);
+    color: #fff; padding: 18px 52px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    letter-spacing: 0.12em; text-decoration: none;
+    border: none; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    box-shadow: 0 4px 30px var(--violet-glow), 0 0 60px rgba(139,92,246,0.15);
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .cta-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s ease;
+  }
+  .cta-btn:hover::before { left: 100%; }
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 50px var(--violet-glow), 0 0 80px rgba(139,92,246,0.25);
+  }
+  .scarcity { margin-top: 14px; font-size: 12px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.04em; }
+  .scarcity strong { color: var(--violet-light); }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin-top: 40px; padding-top: 28px;
+    border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .avatars { display: flex; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--bg); margin-left: -10px;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em;
+  }
+  .avatar:first-child { margin-left: 0; }
+  .av1 { background: linear-gradient(135deg,#7C3AED,#A78BFA); }
+  .av2 { background: linear-gradient(135deg,#5B21B6,#8B5CF6); }
+  .av3 { background: linear-gradient(135deg,#4C1D95,#7C3AED); }
+  .av4 { background: linear-gradient(135deg,#6D28D9,#C4B5FD); }
+  .av5 { background: linear-gradient(135deg,#8B5CF6,#DDD6FE); }
+  .stars { color: var(--violet-bright); font-size: 14px; letter-spacing: 3px; }
+  .proof-text { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+  .proof-text strong { color: var(--text); }
+
+  /* SHARED */
+  section { padding: 90px 24px; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .sec-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--violet); margin-bottom: 14px;
+  }
+  .sec-tag::before { content: ''; width: 24px; height: 1px; background: var(--violet); }
+  .sec-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); color: var(--white);
+    line-height: 1; letter-spacing: 0.02em; margin-bottom: 14px;
+  }
+  .sec-headline .accent { color: var(--violet-bright); }
+  .sec-sub { font-size: 15px; color: var(--text-dim); max-width: 520px; line-height: 1.7; margin-bottom: 52px; }
+  .tc { text-align: center; }
+  .tc .sec-sub { margin: 0 auto 52px; }
+
+  /* AGENDA */
+  .agenda { background: var(--bg2); position: relative; overflow: hidden; }
+  .agenda::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--violet), transparent);
+  }
+  .agenda-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .agenda-item {
+    background: var(--bg2); padding: 30px 36px;
+    display: grid; grid-template-columns: 64px 1fr;
+    gap: 24px; align-items: start;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.55s ease, transform 0.55s ease, background 0.3s;
+    position: relative;
+  }
+  .agenda-item::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0; background: linear-gradient(180deg, rgba(139,92,246,0.08), rgba(109,40,217,0.04));
+    transition: width 0.4s ease;
+  }
+  .agenda-item:hover::before { width: 100%; }
+  .agenda-item:hover { background: var(--surface); }
+  .agenda-item.visible { opacity: 1; transform: translateX(0); }
+  .ag-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 56px;
+    color: var(--violet); line-height: 1; opacity: 0.5;
+    text-shadow: 0 0 20px var(--violet-glow);
+  }
+  .ag-content h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+    color: var(--white); letter-spacing: 0.06em; margin-bottom: 8px;
+  }
+  .ag-content p { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+  /* HOST */
+  .host-section { background: var(--bg); position: relative; overflow: hidden; }
+  .host-layout { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+  .host-photo-wrap { position: relative; }
+  .host-photo-wrap::before {
+    content: ''; position: absolute; inset: -12px;
+    background: linear-gradient(135deg, var(--violet-deep), transparent 50%);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+  }
+  .host-photo-wrap::after {
+    content: ''; position: absolute; bottom: -12px; right: -12px;
+    width: 60%; height: 60%; border: 1px solid var(--border-bright); z-index: 0;
+  }
+  .host-photo {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center;
+    display: block; position: relative; z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+    filter: saturate(0.85) contrast(1.05);
+  }
+  .host-initials {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--violet-deep), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 100px;
+    color: rgba(255,255,255,0.9); letter-spacing: 0.05em;
+    position: relative; z-index: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+  }
+  .host-info { padding-top: 8px; }
+  .host-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 70px); color: var(--white);
+    line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 10px;
+  }
+  .host-tagline { font-size: 15px; color: var(--violet-bright); font-weight: 500; margin-bottom: 28px; font-style: italic; line-height: 1.5; }
+  .host-bio {
+    font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 40px;
+    border-left: 2px solid var(--violet-dim); padding-left: 20px;
+  }
+  .host-bio strong { color: var(--text); font-weight: 600; }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .stat-box {
+    background: var(--surface); padding: 24px 16px; text-align: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease; position: relative; overflow: hidden;
+  }
+  .stat-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--violet), transparent);
+  }
+  .stat-box.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--violet-bright);
+    display: block; line-height: 1; text-shadow: 0 0 20px var(--violet-glow); margin-bottom: 4px;
+  }
+  .stat-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--bg2); }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .testi-card {
+    background: var(--surface); border: 1px solid var(--border); padding: 32px;
+    position: relative; opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+  .testi-card::before {
+    content: '"'; font-family: 'Bebas Neue', sans-serif; font-size: 120px;
+    color: var(--violet); opacity: 0.08; position: absolute; top: -10px; left: 16px; line-height: 1;
+  }
+  .testi-card.visible { opacity: 1; transform: translateY(0); }
+  .testi-stars { color: var(--violet-bright); font-size: 12px; letter-spacing: 2px; margin-bottom: 14px; }
+  .testi-text { font-size: 15px; color: var(--text); line-height: 1.75; margin-bottom: 24px; font-style: italic; position: relative; z-index: 1; }
+  .testi-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .t-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: #fff; letter-spacing: 0.05em; flex-shrink: 0; }
+  .t-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .t-role { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .result-tag {
+    display: inline-block; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+    color: var(--violet-bright); font-size: 10px; font-weight: 700; padding: 3px 10px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  /* REGISTER */
+  .register-section { background: var(--bg); position: relative; overflow: hidden; }
+  .register-section::before {
+    content: ''; position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(ellipse, rgba(109,40,217,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .reg-form {
+    max-width: 540px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border); padding: 48px 40px;
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    position: relative; z-index: 1;
+  }
+  .reg-form::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--violet-deep), var(--violet-bright), var(--violet-deep));
+  }
+  .reg-form.visible { opacity: 1; transform: translateY(0); }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .form-group input {
+    width: 100%; background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text); padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+  }
+  .form-group input::placeholder { color: var(--text-muted); }
+  .form-group input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,92,246,0.12); }
+  .form-submit { width: 100%; margin-top: 8px; padding: 18px; font-size: 20px; clip-path: none; border-radius: 0; cursor: pointer; }
+  .privacy { margin-top: 16px; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.6; }
+
+  /* FINAL CTA */
+  .final-cta { background: var(--bg2); text-align: center; position: relative; overflow: hidden; }
+  .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--violet), transparent); }
+  .final-cta .closing { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 72px); color: var(--white); line-height: 1; letter-spacing: 0.02em; max-width: 800px; margin: 0 auto 36px; }
+  .final-cta .closing .accent { color: var(--violet-bright); }
+
+  /* FOOTER */
+  footer { background: var(--bg); padding: 40px 24px; text-align: center; border-top: 1px solid var(--border); }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--violet-bright); letter-spacing: 0.15em; margin-bottom: 8px; }
+  .footer-tagline { font-size: 12px; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+  .footer-copy { font-size: 11px; color: var(--text-muted); opacity: 0.5; letter-spacing: 0.06em; }
+
+  .v-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-bright), transparent); margin: 40px 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .top-bar { font-size: 10px; gap: 10px; flex-wrap: wrap; }
+    .bar-sep { display: none; }
+    .hero { padding: 60px 20px 50px; }
+    .host-layout { grid-template-columns: 1fr; gap: 40px; }
+    .host-photo-wrap { max-width: 260px; margin: 0 auto; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .reg-form { padding: 32px 24px; }
+    .countdown { gap: 8px; }
+    .cd-unit { min-width: 64px; }
+    .cd-unit .num { font-size: 38px; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 60px 16px; }
+    .hero h1 { font-size: 48px; }
+    .countdown { gap: 6px; }
+    .cd-unit { min-width: 56px; padding: 10px 6px; }
+    .cd-unit .num { font-size: 32px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .agenda-item { grid-template-columns: 44px 1fr; padding: 20px; gap: 16px; }
+    .ag-num { font-size: 40px; }
+    .social-proof { gap: 10px; }
+    .reg-form { padding: 28px 18px; }
+    .cta-btn { padding: 16px 36px; font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span class="live-dot"></span>
+  <span class="bar-label">Live Masterclass</span>
+  <span class="bar-sep">|</span>
+  <span class="bar-date" id="barDate">Loading...</span>
+  <span class="bar-sep">|</span>
+  <span class="bar-urgency">⚡ Limited Spots — Register Before It Fills Up</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Free Live Masterclass · OFM Agency Blueprint</div>
+    <h1>
+      <span class="stroke-text">Build</span> YOUR OFM<br>
+      AGENCY FROM <span class="accent">$0</span><br>
+      TO <span class="accent">$50K+</span>/MONTH
+    </h1>
+    <p class="hero-sub">
+      For <strong>aspiring & early-stage OnlyFans Management agency owners</strong> who want a proven, step-by-step system to land clients, scale revenue, and run a <strong>7-figure operation</strong> — built by someone doing it every single day.
+    </p>
+    <div class="vsl-outer">
+      <div class="vsl-wrap">
+        <iframe src="https://www.loom.com/embed/d5209cfebb7e4246bb409467797d1b47?autoplay=0&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+    </div>
+    <div class="event-meta">
+      <span class="highlight" id="heroDate">Loading...</span>
+      <span class="sep">◆</span>
+      <span>8:00 PM ET</span>
+      <span class="sep">◆</span>
+      <span>100% Free · Live &amp; Online</span>
+    </div>
+    <div class="countdown">
+      <div class="cd-unit"><span class="num" id="cd-d">07</span><span class="lbl">Days</span></div>
+      <div class="cd-unit"><span class="num" id="cd-h">00</span><span class="lbl">Hours</span></div>
+      <div class="cd-unit"><span class="num" id="cd-m">00</span><span class="lbl">Mins</span></div>
+      <div class="cd-unit"><span class="num" id="cd-s">00</span><span class="lbl">Secs</span></div>
+    </div>
+    <a href="#register" class="cta-btn">Claim Your Free Spot Now →</a>
+    <p class="scarcity">⚑ Only <strong>47 spots remaining</strong> — This masterclass won't be repeated</p>
+    <div class="social-proof">
+      <div class="avatars">
+        <div class="avatar av1">JD</div>
+        <div class="avatar av2">MK</div>
+        <div class="avatar av3">TW</div>
+        <div class="avatar av4">RC</div>
+        <div class="avatar av5">AL</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <div class="proof-text"><strong>300+ agency owners</strong> already enrolled in Edrice's program</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="agenda">
+  <div class="section-inner">
+    <div class="tc" style="margin-bottom:52px;">
+      <span class="sec-tag">What You'll Learn</span>
+      <h2 class="sec-headline">THE <span class="accent">5-PART</span> MASTERCLASS AGENDA</h2>
+      <p class="sec-sub">Everything covered in this live session is drawn from 3+ years running a 7-figure OFM agency — no theory, just what actually works.</p>
+    </div>
+    <div class="agenda-list">
+      <div class="agenda-item">
+        <div class="ag-num">01</div>
+        <div class="ag-content">
+          <h3>The OFM Opportunity: Why Right Now Is The Best Time To Start</h3>
+          <p>Discover exactly why the OnlyFans management industry is one of the fastest-growing agency models in 2025 and why most people are still sleeping on it. You'll leave knowing the precise market gap to position your agency from day one.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="ag-num">02</div>
+        <div class="ag-content">
+          <h3>Land Your First Client In 90 Days: The Exact Outreach System</h3>
+          <p>Walk through the step-by-step prospecting and closing framework Edrice used to sign his first clients with zero reputation and zero budget. This is the plug-and-play outreach script that has landed hundreds of agency contracts.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="ag-num">03</div>
+        <div class="ag-content">
+          <h3>Scale To $50K MRR: Build Systems That Run Without You</h3>
+          <p>Learn the internal operations, team structure, and automation tools that allow a 7-figure OFM agency to scale without the founder burning out. You'll see the exact SOPs and tools Edrice uses daily to manage his agency smoothly.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="ag-num">04</div>
+        <div class="ag-content">
+          <h3>Maximize Profit Margins: Keep The Highest % Of What You Earn</h3>
+          <p>Most agency owners leave massive money on the table through bad deal structures and bloated overhead. Edrice breaks down the pricing models and contract structures that protect your margins as you grow from 4 to 6 figures per month.</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="ag-num">05</div>
+        <div class="ag-content">
+          <h3>Advanced Growth: What Separates 6-Figure Agencies From 7-Figure Ones</h3>
+          <p>The final module reveals the mindset shifts, strategic decisions, and advanced tools that move an already-profitable OFM agency into the 7-figure tier — plus a live Q&amp;A where Edrice answers your specific agency challenges in real time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section class="host-section">
+  <div class="section-inner">
+    <div class="host-layout">
+      <div class="host-photo-wrap">
+        <img class="host-photo"
+          src="https://instagram.fpnq16-1.fna.fbcdn.net/v/t51.2885-19/464014125_1154142756245073_3166178917495082105_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44OTYuZXhwZXJpbWVudGFsIn0&_nc_ht=instagram.fpnq16-1.fna.fbcdn.net&_nc_cat=109&_nc_oc=Q6cZ2QF89PDe4blHwh5XtfUjuzZog_EemZ7B6qM1j92fo7XeWMo3awIi0XT-Eo7oa-uehSk&_nc_ohc=t8UtH94gP0wQ7kNvwHiqbx9&_nc_gid=jRvfGyQj1L2N3womjCLERQ&edm=AP4sbd4BAAAA&ccb=7-5&oh=00_Afy3FaGozJyfssChGqdSGZlw4nzCtlbSm3puR3tX3cy5XA&oe=69AF3207&_nc_sid=7a9f4b"
+          alt="Edrice Jr Gresseau"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="host-initials" style="display:none;">EG</div>
+      </div>
+      <div class="host-info">
+        <span class="sec-tag">Your Host</span>
+        <h2 class="host-name">Edrice Jr<br>Gresseau</h2>
+        <p class="host-tagline">OFM Agency Owner · 7-Figure Revenue · 3+ Years in the Industry</p>
+        <p class="host-bio">
+          I didn't start with connections, capital, or a ready-made blueprint. I started exactly where most of you are right now — with the belief that there had to be a smarter way to build real, recurring income online.<br><br>
+          After 3+ years building and operating my OFM agency, I've cracked the code on what it actually takes to go from zero to consistently generating <strong>6 figures per month in revenue</strong>. The journey was full of expensive lessons and trial and error — so you don't have to go through the same.<br><br>
+          Today, I'm pulling back the curtain on <strong>everything</strong>: the outreach scripts, the operational systems, the tools, the deal structures, and the mindset. Whether you're a total beginner or an existing agency trying to break through a revenue plateau — this masterclass was built specifically for you.
+        </p>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-num">3+</span><span class="stat-lbl">Years in OFM</span></div>
+          <div class="stat-box"><span class="stat-num">6-FIG</span><span class="stat-lbl">Monthly Revenue</span></div>
+          <div class="stat-box"><span class="stat-num">30+</span><span class="stat-lbl">Video Lessons</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="tc" style="margin-bottom:52px;">
+      <span class="sec-tag">Real Results</span>
+      <h2 class="sec-headline">WHAT <span class="accent">STUDENTS</span> ARE SAYING</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I went from zero clients and no idea where to start, to closing my first OFM client within 6 weeks of applying Edrice's outreach framework. By month 3, I was at $8,400 MRR. The plug-and-play templates alone are worth 10x the investment."</p>
+        <div class="testi-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#7C3AED,#A78BFA);">JD</div>
+          <div><div class="t-name">Jordan D.</div><div class="t-role">OFM Agency Owner, USA</div><div class="result-tag">$0 → $8,400 MRR in 90 Days</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I already had an agency doing around $12K/month but was completely plateaued. After Edrice's advanced scaling module and restructuring my contracts, I broke $31K in month two. The profit margin strategies genuinely changed everything for me."</p>
+        <div class="testi-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#5B21B6,#8B5CF6);">MK</div>
+          <div><div class="t-name">Marcus K.</div><div class="t-role">Agency Owner, UK</div><div class="result-tag">$12K → $31K MRR in 60 Days</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The Whop community alone is insane. Being around other agency owners at the same stage plus direct access to Edrice for tailored advice — I've learned more in 2 months here than in a full year trying to figure it out alone. Now at $18K/month."</p>
+        <div class="testi-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#4C1D95,#7C3AED);">TW</div>
+          <div><div class="t-name">Tyler W.</div><div class="t-role">OFM Agency Owner, Canada</div><div class="result-tag">Scaled to $18K/Month</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"There's a lot of noise in this space — Edrice is the real deal. He walks the walk every single day. The step-by-step walkthroughs are incredibly detailed, and the tools he shares saved me hundreds of hours. Closed 4 clients in my very first month."</p>
+        <div class="testi-author">
+          <div class="t-avatar" style="background:linear-gradient(135deg,#6D28D9,#C4B5FD);">RC</div>
+          <div><div class="t-name">Ryan C.</div><div class="t-role">New Agency Owner, Australia</div><div class="result-tag">4 Clients Closed — Month 1</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-section" id="register">
+  <div class="section-inner tc">
+    <span class="sec-tag">Secure Your Seat</span>
+    <h2 class="sec-headline" style="margin-bottom:12px;">JOIN THE FREE <span class="accent">MASTERCLASS</span></h2>
+    <p class="sec-sub" style="margin:0 auto 40px;">Enter your details below and we'll send your access link instantly. Free, live, and packed with actionable strategy you can implement the same day.</p>
+    <div class="reg-form">
+      <div class="form-group">
+        <label for="fname">Your First Name</label>
+        <input type="text" id="fname" placeholder="What should we call you?" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="phone">WhatsApp / Phone (Optional — for reminder)</label>
+        <input type="tel" id="phone" placeholder="+1 000 000 0000" autocomplete="tel">
+      </div>
+      <button class="cta-btn form-submit" onclick="handleReg()">RESERVE MY FREE SPOT →</button>
+      <p class="privacy">🔒 Zero spam. Your info is 100% secure and will only be used to send your masterclass access link.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="section-inner">
+    <div class="v-divider"></div>
+    <h2 class="closing">STOP GUESSING.<br>START BUILDING YOUR<br><span class="accent">$50K/MONTH</span> OFM AGENCY.</h2>
+    <a href="#register" class="cta-btn">Claim Your Free Spot Now →</a>
+    <p class="scarcity" style="margin-top:18px;">⚑ Only <strong>47 spots remaining</strong> — Once they're gone, they're gone</p>
+    <div class="v-divider"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EDRICE JR GRESSEAU</div>
+  <p class="footer-tagline">Where ambitious agency owners stop guessing and start scaling with a system that actually works.</p>
+  <p class="footer-copy">© 2025 Edrice Jr Gresseau · All Rights Reserved · OFM Agency Masterclass</p>
+</footer>
+
+<script>
+  (function() {
+    const now = new Date();
+    const target = new Date(now);
+    target.setDate(target.getDate() + 7);
+    target.setHours(20, 0, 0, 0);
+
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const str = days[target.getDay()] + ', ' + months[target.getMonth()] + ' ' + target.getDate();
+
+    const barEl = document.getElementById('barDate');
+    const heroEl = document.getElementById('heroDate');
+    if (barEl) barEl.textContent = str + ' · 8:00 PM ET';
+    if (heroEl) heroEl.textContent = str;
+
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        ['cd-d','cd-h','cd-m','cd-s'].forEach(function(id) { var el = document.getElementById(id); if (el) el.textContent = '00'; });
+        return;
+      }
+      function pad(n) { return String(Math.floor(n)).padStart(2,'0'); }
+      var d = document.getElementById('cd-d');
+      var h = document.getElementById('cd-h');
+      var m = document.getElementById('cd-m');
+      var s = document.getElementById('cd-s');
+      if (d) d.textContent = pad(diff / 86400000);
+      if (h) h.textContent = pad((diff % 86400000) / 3600000);
+      if (m) m.textContent = pad((diff % 3600000) / 60000);
+      if (s) s.textContent = pad((diff % 60000) / 1000);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var delay = parseInt(e.target.dataset.delay || 0);
+        setTimeout(function() { e.target.classList.add('visible'); }, delay);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.agenda-item').forEach(function(el, i) { el.dataset.delay = i * 100; io.observe(el); });
+  document.querySelectorAll('.testi-card').forEach(function(el, i) { el.dataset.delay = i * 120; io.observe(el); });
+  document.querySelectorAll('.stat-box').forEach(function(el, i) { el.dataset.delay = i * 100; io.observe(el); });
+  document.querySelectorAll('.reg-form').forEach(function(el) { io.observe(el); });
+
+  function handleReg() {
+    var name = document.getElementById('fname').value.trim();
+    var email = document.getElementById('email').value.trim();
+    if (!name || !email) { alert('Please enter your name and email to register.'); return; }
+    var btn = document.querySelector('.form-submit');
+    btn.textContent = "✓ You're In! Check Your Email for Access";
+    btn.style.background = 'linear-gradient(135deg, #065f46, #059669)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
